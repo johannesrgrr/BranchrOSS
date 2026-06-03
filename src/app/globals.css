@@ -1,0 +1,251 @@
+@import "@xyflow/react/dist/style.css";
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+  background: #fbfaf7;
+}
+
+.dark {
+  color-scheme: dark;
+  background: #101113;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background:
+    linear-gradient(135deg, rgb(251 250 247 / 0.95), rgb(242 239 232 / 0.9)),
+    radial-gradient(circle at top left, rgb(47 111 70 / 0.12), transparent 38%);
+  color: #17191d;
+  font-family:
+    Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+}
+
+.dark body {
+  background:
+    linear-gradient(135deg, rgb(16 17 19 / 0.98), rgb(32 36 42 / 0.94)),
+    radial-gradient(circle at top left, rgb(122 174 112 / 0.12), transparent 34%);
+  color: #f2efe8;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+}
+
+.react-flow__node {
+  font-family: inherit;
+  overflow: visible;
+}
+
+.react-flow__node:has(.branchr-node-composer) {
+  z-index: 2000 !important;
+}
+
+.react-flow__controls {
+  background: rgb(255 255 255 / 0.88);
+  border: 1px solid rgb(7 7 7 / 0.08);
+  box-shadow: 0 24px 80px rgb(7 7 7 / 0.12);
+  border-radius: 999px;
+  overflow: hidden;
+  backdrop-filter: blur(18px);
+}
+
+.react-flow__minimap {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.react-flow__attribution {
+  display: none;
+}
+
+.branchr-flow-controls button {
+  background: transparent;
+  border-bottom: 1px solid rgb(7 7 7 / 0.06);
+  color: #070707;
+}
+
+.branchr-flow-controls button:hover {
+  background: rgb(7 7 7 / 0.05);
+}
+
+.react-flow__edge-path {
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branchr-flow-edge {
+  stroke: rgb(7 7 7 / 0.18);
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branchr-flow-edge.is-active {
+  stroke: rgb(7 7 7 / 0.72);
+  stroke-width: 2.2;
+}
+
+.branchr-edge-glow,
+.branchr-edge-glow-muted {
+  pointer-events: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.branchr-edge-glow-muted {
+  stroke: rgb(7 7 7 / 0.04);
+  stroke-width: 8;
+}
+
+.branchr-edge-glow {
+  stroke: rgb(0 94 255 / 0.1);
+  stroke-width: 14;
+  filter: drop-shadow(0 0 16px rgb(0 94 255 / 0.12));
+}
+
+.branchr-edge-pulse {
+  pointer-events: none;
+  stroke: rgb(7 7 7 / 0.72);
+  stroke-width: 2.5;
+  stroke-linecap: round;
+  stroke-dasharray: 1 74;
+  animation: branchr-edge-pulse 2.7s linear infinite;
+  filter: drop-shadow(0 0 10px rgb(7 7 7 / 0.16));
+}
+
+@keyframes branchr-edge-pulse {
+  from {
+    stroke-dashoffset: 75;
+  }
+
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .branchr-edge-pulse {
+    animation: none;
+  }
+}
+
+.branchr-markdown > * + * {
+  margin-top: 0.85rem;
+}
+
+.branchr-markdown h1,
+.branchr-markdown h2,
+.branchr-markdown h3 {
+  color: #fbfaf7;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.branchr-markdown h1 {
+  font-size: 1.45rem;
+}
+
+.branchr-markdown h2 {
+  font-size: 1.2rem;
+}
+
+.branchr-markdown h3 {
+  font-size: 1rem;
+}
+
+.branchr-markdown strong {
+  color: #fbfaf7;
+  font-weight: 700;
+}
+
+.branchr-markdown ul,
+.branchr-markdown ol {
+  padding-left: 1.25rem;
+}
+
+.branchr-markdown ul {
+  list-style: disc;
+}
+
+.branchr-markdown ol {
+  list-style: decimal;
+}
+
+.branchr-markdown code {
+  border-radius: 6px;
+  background: rgb(255 255 255 / 0.08);
+  padding: 0.1rem 0.35rem;
+  color: #f2efe8;
+}
+
+.branchr-markdown pre {
+  overflow-x: auto;
+  border-radius: 16px;
+  background: #0d0f10;
+  padding: 1rem;
+}
+
+.branchr-markdown pre code {
+  background: transparent;
+  padding: 0;
+}
+
+.branchr-markdown-light h1,
+.branchr-markdown-light h2,
+.branchr-markdown-light h3,
+.branchr-markdown-light strong {
+  color: #070707;
+}
+
+.branchr-markdown-light code {
+  background: rgb(7 7 7 / 0.07);
+  color: #070707;
+}
+
+.branchr-markdown-light pre {
+  background: #f3f3f1;
+}
+
+.branchr-canvas-surface {
+  position: relative;
+}
+
+.branchr-canvas-surface::before {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  content: "";
+  background:
+    linear-gradient(115deg, rgb(255 255 255 / 0.68), transparent 34%),
+    linear-gradient(180deg, rgb(7 7 7 / 0.025), transparent 28%, rgb(7 7 7 / 0.035)),
+    #f3f3f1;
+}
+
+.branchr-canvas-surface .react-flow {
+  position: relative;
+  z-index: 1;
+}
+
+.branchr-project-art::before {
+  position: absolute;
+  inset: 0;
+  content: "";
+  background:
+    radial-gradient(circle at 76% 28%, rgb(232 120 255 / 0.36), transparent 28%),
+    radial-gradient(circle at 32% 64%, rgb(0 94 255 / 0.34), transparent 32%),
+    radial-gradient(circle at 76% 82%, rgb(36 184 128 / 0.28), transparent 24%),
+    linear-gradient(135deg, #f3f3f1, #ffffff 52%, #ecece8);
+}

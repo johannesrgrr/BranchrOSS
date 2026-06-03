@@ -1,0 +1,40 @@
+---
+alwaysApply: false
+description: General code-quality rules for Branchr
+---
+
+# Code Quality Rules
+
+These rules are adapted from generic patterns in PatrickJS `awesome-cursorrules`, filtered for Branchr's early MVP stage.
+
+## Scope Control
+
+- Make the smallest task-scoped change that solves the problem.
+- Avoid unrelated cleanup, formatting churn, comment rewrites, or broad refactors during feature work.
+- If you notice valuable cleanup outside the task, mention it separately instead of doing it silently.
+
+## Readability
+
+- Prefer simple, direct code over clever abstractions.
+- Use descriptive names for variables, functions, components, routes, files, and tests.
+- Use early returns to reduce nesting when it makes the flow easier to scan.
+- Keep conditionals readable; extract named booleans when a condition becomes hard to parse.
+
+## Maintainability
+
+- Keep behavior easy to test; separate pure logic from side effects when that boundary is natural.
+- Prefer functional, immutable updates in UI/application code unless mutation is clearer and locally contained.
+- Avoid duplication, but only extract helpers when reuse or complexity justifies the abstraction.
+- Prefer composition over inheritance unless the chosen framework strongly suggests otherwise.
+
+## Comments
+
+- Do not add comments that merely restate the code.
+- Add comments for intent, constraints, security assumptions, tricky tradeoffs, or surprising behavior.
+- Preserve existing comments unless they are stale because of the change.
+
+## Verification
+
+- Add or update tests for behavior changes once a test framework exists.
+- Keep tests focused on user-visible behavior, contracts, and risky edge cases.
+- Run the narrowest relevant checks before finishing.

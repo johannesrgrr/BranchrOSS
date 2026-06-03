@@ -1,0 +1,27 @@
+---
+alwaysApply: false
+description: Backend, API, and data rules for Branchr MVP work
+---
+
+# Backend Rules
+
+## API And Data Boundaries
+
+- Keep API boundaries explicit. Client code should not bypass server-side validation for important reads/writes.
+- Select explicit fields in database queries once a database exists; avoid broad `SELECT *` patterns in application paths.
+- Do not add persistent schema fields, background jobs, external services, or production dependencies without a clear product reason.
+- Name source-of-truth files for schemas, generated clients, API contracts, and deployment settings in `AGENTS.md` when they are introduced.
+
+## Reliability
+
+- Let failures surface during early MVP work unless a graceful user-facing error path is required.
+- Prefer idempotent writes and retry-safe handlers for payment, auth, webhook, queue, or background-job flows.
+- Avoid silent fallbacks for critical product logic.
+- Log enough context to debug behavior without exposing secrets or sensitive user data.
+
+## Implementation
+
+- Keep code simple and readable.
+- Prefer clear module boundaries over premature abstraction.
+- Avoid N+1 database access in loops.
+- Run the narrowest relevant backend checks after changes once commands exist.

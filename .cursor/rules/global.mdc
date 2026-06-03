@@ -1,0 +1,36 @@
+---
+alwaysApply: true
+description: Global MVP and repository rules for Branchr
+---
+
+# Global Rules
+
+## Core Principles
+
+- Write simple, readable code and prefer clarity over cleverness.
+- Build the smallest coherent end-to-end slice that proves the product loop.
+- Implement what was requested; avoid opportunistic refactors.
+- Reuse existing patterns before introducing new ones.
+- Avoid duplication when a local helper, component, or convention already exists.
+- Keep architecture reversible until product constraints are real.
+- Keep generated files, dependency folders, build output, secrets, and local machine state out of git.
+
+## Product Quality
+
+- Build the actual usable workflow first, not scaffolding theater.
+- Make quality visible in the first user experience: crisp copy, clear states, fast feedback, and no broken edges.
+- When a design or product decision is ambiguous, choose the option that makes the core user action easier to understand and complete.
+- Do not add fake metrics, fake social proof, placeholder testimonials, or invented customer data unless the user explicitly asks for disposable mock content.
+
+## Task Routing
+
+- For code-quality work, read `.cursor/rules/code-quality.mdc`.
+- For backend/API/data work, read `.cursor/rules/backend.mdc`.
+- For LLM/prompt work, read `.cursor/rules/llm.mdc`.
+- If work spans areas, read every relevant rule file.
+
+## Living Memory
+
+- Keep `AGENTS.md` current with durable facts: commands, source-of-truth files, architectural decisions, user preferences, and repeated gotchas.
+- If a fix takes more than two attempts, add a short lesson to `AGENTS.md`.
+- If the user corrects style, scope, workflow, or wording preferences, record the durable preference in `AGENTS.md`.

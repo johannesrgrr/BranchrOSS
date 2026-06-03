@@ -1,0 +1,26 @@
+---
+alwaysApply: false
+description: LLM, prompt, and structured-output rules for Branchr
+---
+
+# LLM And Prompt Rules
+
+## Structured Outputs
+
+- Prefer structured outputs for LLM features that feed code, UI, storage, or automated decisions.
+- Keep schemas strict where the provider supports it.
+- Make every field meaningful and validate model output before using it in product logic.
+- Treat model output as untrusted data.
+
+## Prompt Structure
+
+- Keep prompts concise, task-specific, and free of redundant boilerplate.
+- For complex prompts, separate role, task, context, output format, and stop conditions.
+- Put prompt and schema instructions in English unless the user explicitly requests another language for the prompt itself.
+- Use examples only when they materially reduce ambiguity.
+
+## Safety And Observability
+
+- Do not include secrets or unnecessary sensitive user content in prompts or logs.
+- Log enough metadata to debug LLM behavior without storing sensitive payloads unnecessarily.
+- Handle parse failures and schema mismatches explicitly.
